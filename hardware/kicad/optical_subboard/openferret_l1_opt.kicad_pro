@@ -1,0 +1,54 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.1,
+        "copper_line_width": 0.15
+      },
+      "rules": {
+        "min_clearance": 0.127,
+        "min_track_width": 0.127,
+        "min_via_diameter": 0.45,
+        "min_via_drill": 0.2
+      }
+    },
+    "layer_presets": [],
+    "ipc2581": {}
+  },
+  "meta": {
+    "filename": "openferret_l1_opt.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.127,
+        "track_width": 0.135,
+        "via_diameter": 0.46,
+        "via_drill": 0.2
+      }
+    ],
+    "meta": {
+      "version": 3
+    }
+  },
+  "schematic": {
+    "drawing": {
+      "default_line_thickness": 6.0
+    },
+    "meta": {
+      "version": 1
+    }
+  },
+  "sheets": [
+    [
+      "b4d86e9a-cd87-5259-aca4-8e2bc69b791a",
+      "Root"
+    ]
+  ],
+  "text_variables": {
+    "BOARD_LAYERS": "2",
+    "PROJECT": "OpenFerret-L1"
+  }
+}

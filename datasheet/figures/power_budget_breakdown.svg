@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="960" height="540" fill="#FFFFFF"/>
+<rect x="1" y="1" width="958" height="538" fill="none" stroke="#CBD5E1" stroke-width="1.2" rx="6"/>
+<text x="32" y="34" font-size="18" font-weight="bold" fill="#0F172A">OpenFerret-L1 Power Budget &amp; USB-C / 21700 Battery Envelope</text>
+<text x="32" y="54" font-size="11.5" fill="#475569">Subsystem Rail Breakdown across Operating Modes vs. 7.5 W USB-C 5V/1.5A Limit &amp; 18.0 Wh 21700 Aux Pack</text>
+<line x1="84" y1="462.0" x2="650" y2="462.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="466.0" font-size="11" text-anchor="end" fill="#334155">0.0 W</text>
+<line x1="84" y1="417.3" x2="650" y2="417.3" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="421.3" font-size="11" text-anchor="end" fill="#334155">1.0 W</text>
+<line x1="84" y1="372.6" x2="650" y2="372.6" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="376.6" font-size="11" text-anchor="end" fill="#334155">2.0 W</text>
+<line x1="84" y1="327.9" x2="650" y2="327.9" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="331.9" font-size="11" text-anchor="end" fill="#334155">3.0 W</text>
+<line x1="84" y1="283.2" x2="650" y2="283.2" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="287.2" font-size="11" text-anchor="end" fill="#334155">4.0 W</text>
+<line x1="84" y1="238.5" x2="650" y2="238.5" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="242.5" font-size="11" text-anchor="end" fill="#334155">5.0 W</text>
+<line x1="84" y1="193.8" x2="650" y2="193.8" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="197.8" font-size="11" text-anchor="end" fill="#334155">6.0 W</text>
+<line x1="84" y1="149.1" x2="650" y2="149.1" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="153.1" font-size="11" text-anchor="end" fill="#334155">7.0 W</text>
+<line x1="84" y1="104.4" x2="650" y2="104.4" stroke="#E2E8F0" stroke-width="1"/>
+<text x="74" y="108.4" font-size="11" text-anchor="end" fill="#334155">8.0 W</text>
+<rect x="84" y="82" width="566" height="380" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="110.8" y="441.9" width="88" height="20.1" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="154.8" y="455.9" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">0.45 W</text>
+<rect x="110.8" y="430.7" width="88" height="11.2" fill="#0D9488" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="110.8" y="424.0" width="88" height="6.7" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="154.8" y="416.0" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">0.85 W</text>
+<text x="154.8" y="484" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1E293B">Safe Idle</text>
+<rect x="252.2" y="426.2" width="88" height="35.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="296.2" y="448.1" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">0.80 W</text>
+<rect x="252.2" y="383.8" width="88" height="42.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1"/>
+<text x="296.2" y="409.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">0.95 W</text>
+<rect x="252.2" y="365.9" width="88" height="17.9" fill="#0D9488" stroke="#FFFFFF" stroke-width="1"/>
+<text x="296.2" y="357.9" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">2.15 W</text>
+<text x="296.2" y="484" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1E293B">Stereo Only</text>
+<rect x="393.8" y="416.4" width="88" height="45.6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="437.8" y="443.2" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1.02 W</text>
+<rect x="393.8" y="373.9" width="88" height="42.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1"/>
+<text x="437.8" y="399.2" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">0.95 W</text>
+<rect x="393.8" y="304.6" width="88" height="69.3" fill="#0D9488" stroke="#FFFFFF" stroke-width="1"/>
+<text x="437.8" y="343.3" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1.55 W</text>
+<rect x="393.8" y="267.5" width="88" height="37.1" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+<text x="437.8" y="290.1" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">0.83 W</text>
+<text x="437.8" y="259.5" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">4.35 W</text>
+<text x="437.8" y="484" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1E293B">Hybrid Scan (Typ)</text>
+<rect x="535.2" y="410.6" width="88" height="51.4" fill="#2563EB" stroke="#FFFFFF" stroke-width="1"/>
+<text x="579.2" y="440.3" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1.15 W</text>
+<rect x="535.2" y="363.6" width="88" height="46.9" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1"/>
+<text x="579.2" y="391.1" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1.05 W</text>
+<rect x="535.2" y="277.4" width="88" height="86.3" fill="#0D9488" stroke="#FFFFFF" stroke-width="1"/>
+<text x="579.2" y="324.5" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1.93 W</text>
+<rect x="535.2" y="218.4" width="88" height="59.0" fill="#EA580C" stroke="#FFFFFF" stroke-width="1"/>
+<text x="579.2" y="251.9" font-size="10" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1.32 W</text>
+<text x="579.2" y="210.4" font-size="12" font-weight="bold" text-anchor="middle" fill="#0F172A">5.45 W</text>
+<text x="579.2" y="484" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#1E293B">Hybrid Peak</text>
+<line x1="84" y1="126.7" x2="650" y2="126.7" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="7,4"/>
+<text x="94" y="119.7" font-size="11" font-weight="bold" fill="#B91C1C">USB-C 5.0 V / 1.5 A Limit (7.50 W) -&gt; 27% Continuous Margin</text>
+<rect x="678" y="82" width="252" height="172" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+<text x="692" y="106" font-size="12.5" font-weight="bold" fill="#0F172A">Subsystem Power Rails</text>
+<rect x="692" y="116" width="14" height="14" rx="2" fill="#EA580C"/>
+<text x="714" y="127" font-size="11" fill="#1E293B">850nm DOE Laser + IR Markers</text>
+<rect x="692" y="140" width="14" height="14" rx="2" fill="#0D9488"/>
+<text x="714" y="151" font-size="11" fill="#1E293B">MS-A075V iToF+RGB &amp; dToF</text>
+<rect x="692" y="164" width="14" height="14" rx="2" fill="#7C3AED"/>
+<text x="714" y="175" font-size="11" fill="#1E293B">Dual OV9281 Shutter Stereo</text>
+<rect x="692" y="188" width="14" height="14" rx="2" fill="#2563EB"/>
+<text x="714" y="199" font-size="11" fill="#1E293B">RP2040 + USB2514B + Regs</text>
+<rect x="692" y="212" width="14" height="14" rx="2" fill="#64748B"/>
+<text x="714" y="223" font-size="11" fill="#1E293B">WS2812B LED Bar &amp; Idle</text>
+<rect x="678" y="272" width="252" height="190" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.2"/>
+<text x="692" y="296" font-size="12.5" font-weight="bold" fill="#1E3A8A">21700 Grip Endurance</text>
+<text x="692" y="322" font-size="11" fill="#1E293B">Cell: 5000 mAh / 18.0 Wh Li-Ion</text>
+<text x="692" y="344" font-size="11" fill="#1E293B">Boost Eff (U2/OR-ing): 86% typ</text>
+<text x="692" y="366" font-size="11" fill="#1E293B">Usable Energy: 15.5 Wh</text>
+<text x="692" y="388" font-size="11" fill="#1E293B">Typ Scan (4.35 W): 3.5 hrs</text>
+<text x="692" y="410" font-size="11" fill="#1E293B">Stereo Only (2.15 W): 7.2 hrs</text>
+<text x="692" y="432" font-size="11" fill="#1E293B">Ports: 4x AP2161 500mA Limit</text>
+</svg>

@@ -1,0 +1,6 @@
+# Optional live-device dependencies for OpenFerret-L1 Python Host SDK
+# Core protocol framing, stereo+iToF depth math, PLY export, and --self-test use Python 3.12 stdlib only.
+pyserial>=3.5
+numpy>=1.26.0
+opencv-python>=4.9.0
+open3d>=0.18.0

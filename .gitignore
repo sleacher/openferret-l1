@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+scripts/libpcbrouter.so
+scripts/stl_rasterizer
+firmware/build/
+*.o
+*.elf
+*.uf2
+.DS_Store

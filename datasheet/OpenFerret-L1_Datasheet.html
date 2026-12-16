@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>OpenFerret-L1 Handheld 3D LiDAR Scanner — Technical Datasheet Rev 1.0</title>
+<style>
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: #CBD5E1;
+  font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+  color: #0F172A;
+  font-size: 8.6pt;
+  line-height: 1.36;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sheet {
+  width: 210mm;
+  height: 297mm;
+  padding: 12mm 13mm 13mm 13mm;
+  background: #FFFFFF;
+  margin: 0 auto 8mm auto;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  display: flex;
+  flex-direction: column;
+}
+.sheet:last-child {
+  page-break-after: auto;
+  margin-bottom: 0;
+}
+@media print {
+  body { background: #FFFFFF; }
+  .sheet { margin: 0; }
+}
+.hdr-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #0F172A;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  font-size: 7.5pt;
+  color: #475569;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+.hdr-bar .brand {
+  color: #0F172A;
+  font-size: 8.2pt;
+}
+.hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+  color: #FFFFFF;
+  padding: 10px 14px;
+  border-radius: 5px;
+  margin-bottom: 9px;
+}
+.hero h1 {
+  margin: 0 0 3px 0;
+  font-size: 16.5pt;
+  letter-spacing: -0.2px;
+}
+.hero p {
+  margin: 0;
+  font-size: 8.6pt;
+  color: #CBD5E1;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  margin-bottom: 9px;
+}
+.kpi {
+  background: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  border-top: 3px solid #2563EB;
+  border-radius: 4px;
+  padding: 6px 8px;
+}
+.kpi .val {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #0F172A;
+}
+.kpi .lbl {
+  font-size: 7.2pt;
+  color: #475569;
+  margin-top: 1px;
+}
+h2 {
+  font-size: 10.6pt;
+  color: #1E3A5F;
+  border-left: 3.5px solid #2563EB;
+  padding-left: 7px;
+  margin: 7px 0 5px 0;
+}
+h3 {
+  font-size: 9pt;
+  color: #0F172A;
+  margin: 6px 0 3px 0;
+}
+p {
+  margin: 0 0 5px 0;
+}
+ul {
+  margin: 2px 0 6px 0;
+  padding-left: 16px;
+}
+li {
+  margin-bottom: 2px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 7px;
+  font-size: 7.5pt;
+}
+th, td {
+  border: 1px solid #CBD5E1;
+  padding: 3.2px 5px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #1E3A5F;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+tr:nth-child(even) td {
+  background: #F8FAFC;
+}
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+code {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 7.2pt;
+  background: #F1F5F9;
+  padding: 0.5px 3px;
+  border-radius: 2px;
+  color: #0F172A;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.card {
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  padding: 6px 8px;
+  background: #F8FAFC;
+}
+.fig-box {
+  border: 1px solid #CBD5E1;
+  border-radius: 4px;
+  padding: 4px;
+  background: #FFFFFF;
+  text-align: center;
+  margin-bottom: 6px;
+}
+.fig-box img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.fig-cap {
+  font-size: 7.1pt;
+  color: #475569;
+  margin-top: 3px;
+  font-weight: 600;
+}
+.warn-box {
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  border-left: 4px solid #DC2626;
+  padding: 5px 8px;
+  border-radius: 4px;
+  margin-bottom: 7px;
+  font-size: 7.7pt;
+  color: #7F1D1D;
+}
+.ftr-bar {
+  margin-top: auto;
+  border-top: 1px solid #CBD5E1;
+  padding-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 7.2pt;
+  color: #64748B;
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<section class="sheet">
+  <div class="hdr-bar"><span class="brand">OPENFERRET-L1 TECHNICAL DATASHEET</span><span>DOCUMENT OF-L1-DS-REV1.0 | 3D SCANNER SUBSYSTEM</span></div>
+  <div class="hero">
+    <h1>OpenFerret-L1 Hybrid Stereo + dToF/iToF Handheld 3D LiDAR Scanner</h1>
+    <p>Open-Hardware 104 mm Stereo Global-Shutter Architecture, MS-A075V iToF+RGB Fusion, IEC 60825-1 Class 1 Laser Interlock &amp; Single-Cable USB 2.0 Hub</p>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="val">104.0 mm</div><div class="lbl">Dual OV9281 Stereo Baseline</div></div>
+    <div class="kpi"><div class="val">0.10 mm RMS</div><div class="lbl">Analytical Noise @ 300 mm</div></div>
+    <div class="kpi"><div class="val">4.35 W Typ</div><div class="lbl">USB-C 5V / 21700 Grip (3.5 hr)</div></div>
+    <div class="kpi"><div class="val">$220.77 BOM</div><div class="lbl">Tier 1 DIY ($209.47 Head-Only)</div></div>
+  </div>
+
+  <h2>1. Functional System Overview &amp; Key Specifications</h2>
+  <p><strong>OpenFerret-L1</strong> delivers metrology-grade handheld 3D scanning over a wider <strong>104.0 mm stereo baseline</strong> (vs. ~56 mm in typical compact consumer scanners), pairing two <code>OV9281</code> 1280×800 global-shutter cameras with <strong>850 nm narrow bandpass filters (20–30 nm FWHM)</strong>, a diffractive <strong>850 nm DOE laser projector</strong>, an <strong>MS-A075V</strong> 940 nm iToF+RGB sensor, and an <strong>ST VL53L8CX</strong> 8×8 multi-zone dToF proximity interlock managed by a dual-core <strong>RP2040</strong>.</p>
+
+  <table>
+    <thead>
+      <tr><th>Subsystem / Parameter</th><th>Specification</th><th>Architecture &amp; Verified Design Basis</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Working Range &amp; Precision</strong></td><td><code>150 – 1000 mm</code> (Optimal <code>200 – 450 mm</code>)</td><td><code>0.10 mm</code> RMS @ 300 mm; <code>&lt;= 0.22 mm</code> across 200–450 mm</td></tr>
+      <tr><td><strong>Stereo Vision Baseline</strong></td><td>Dual <code>OV9281</code> @ <code>X = ±52.0 mm</code> (B = 104 mm)</td><td>3.6 mm low-distortion M12 lenses + 850 nm BPF + 30 Hz FSYNC</td></tr>
+      <tr><td><strong>Hybrid iToF + Color RGB</strong></td><td>Sipeed <code>MS-A075V</code> @ <code>X = 0.0 mm</code></td><td>320×240@60fps 940 nm iToF + 1600×1200@30fps RGB (USB RNDIS)</td></tr>
+      <tr><td><strong>Safety dToF &amp; Interlock</strong></td><td><code>VL53L8CX</code> 8×8 dToF @ <code>15 Hz</code> I2C0</td><td>Trip <code>&lt; 120 mm</code> / Clear <code>&gt;= 140 mm</code>; <code>SN74LVC1G08</code> hardware AND gate</td></tr>
+      <tr><td><strong>Active 850 nm Projector</strong></td><td>50 mW DOE Laser + 2× <code>XL-3216HIRC-850</code></td><td><code>LMV321</code> analog CC clamp (<code>254 mA</code>), 55/48 °C NTC, 265 mA latch</td></tr>
+      <tr><td><strong>IMU &amp; Timing Controller</strong></td><td><code>RP2040</code> + TDK <code>ICM-42688-P</code> + <code>USB2514B-AEZC</code></td><td>1 kHz SPI0 IMU on Core 1; 4-port MTT hub + 4× <code>AP2161</code> switches</td></tr>
+      <tr><td><strong>Power Rails &amp; Endurance</strong></td><td><code>5.0 V</code> USB-C / Aux OR-ing; <code>4.35 W</code> typ / <code>5.45 W</code> peak</td><td><code>TLV62569</code> + 2× <code>AP2112K</code>; ~3.5 h scan / ~7.2 h stereo (21700 18 Wh)</td></tr>
+      <tr><td><strong>Mechanical Head &amp; Grips</strong></td><td><code>144 × 44 × 34 mm</code> (min gap <code>2.90 mm</code>)</td><td>5 manifold binary STLs: Bezel, Bench, Rear Cover, Grip, Clamp</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2" style="margin-top:4px;">
+    <div class="fig-box">
+      <img src="figures/stereo_depth_error_vs_range.png" style="max-height:62mm;"/>
+      <div class="fig-cap">Figure 1. Analytical Stereo (B=104 mm) vs. iToF &amp; Fused RMS Depth Error</div>
+    </div>
+    <div class="fig-box">
+      <img src="figures/power_budget_breakdown.png" style="max-height:62mm;"/>
+      <div class="fig-cap">Figure 2. Subsystem Power Budget vs. 7.5 W USB-C &amp; 18 Wh Battery Envelope</div>
+    </div>
+  </div>
+
+  <div class="warn-box" style="margin-bottom:4px;">
+    <strong>UNTESTED AI SHOWCASE (GEMINI NEON):</strong> This reference design was generated by Gemini Neon to showcase AI engineering capabilities and has <strong>not</strong> been physically manufactured, bench-tested, or IEC 60825-1 certified. Perform independent engineering and laser-safety verification before building or energizing. Independent open-hardware concept; not affiliated with Creality or CR-Scan Ferret.
+  </div>
+
+  <div class="ftr-bar"><span>OpenFerret-L1 Reference Design — CC BY-SA 4.0 Hardware / BSD-3 Software</span><span>Page 1 of 7</span></div>
+</section>
+
+<!-- ==================== PAGE 2 ==================== -->
+<section class="sheet">
+  <div class="hdr-bar"><span class="brand">OPENFERRET-L1 TECHNICAL DATASHEET</span><span>POWER ARCHITECTURE, SAFETY &amp; TIMING</span></div>
+
+  <h2>2. Power Delivery, Thermal Management &amp; Absolute Maximum Ratings</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Power OR-ing &amp; Regulated Domain Tree</h3>
+      <ul>
+        <li><strong>Dual 5 V Power OR-ing</strong>: Host USB-C <code>VBUS_USB</code> (<code>J1</code>) and 21700 battery-grip <code>VBUS_AUX</code> (<code>J8</code>) feed Schottky diodes <code>D2/D3/D4 (SS34)</code> into <code>VBUS_5V</code> with ESD surge suppression (<code>USBLC6-2SC6</code>) and ADC telemetry (<code>GPIO29</code>, 0–6600 mV).</li>
+        <li><strong>+3V3_DIG Domain (<code>U6 TLV62569DBVR</code>)</strong>: High-efficiency buck (2.2 µH <code>L1</code>) powers RP2040, W25Q16JVUXIQ flash, and USB2514B-AEZC hub.</li>
+        <li><strong>Low-Noise Analog/Optical Rails</strong>: Dedicated <code>AP2112K-3.3</code> (<code>+3V3_SENS</code>) and <code>AP2112K-1.8</code> (<code>+1V8_SENS</code>) LDOs isolate IMU, LMV321 CC sink, VL53L8CX 1.8 V I/O, and thermistors.</li>
+        <li><strong>Per-Port Fault Isolation</strong>: Four <code>AP2161</code> 500 mA USB switches guard downstream sensor ports with active-LOW <code>PWR_FAULT_N</code> reporting.</li>
+      </ul>
+    </div>
+    <table>
+      <thead><tr><th>Rating / Parameter</th><th>Min</th><th>Typ</th><th>Max</th><th>Unit</th></tr></thead>
+      <tbody>
+        <tr><td>USB-C / Aux <code>VBUS_5V</code> Input</td><td>4.65</td><td>5.00</td><td>5.50</td><td>V</td></tr>
+        <tr><td>Laser Diode Drive Current (<code>Q1</code>)</td><td>0</td><td>180</td><td>254 (HW) / 265 (SW)</td><td>mA</td></tr>
+        <tr><td>Laser Barrel Operating Temp (<code>RT1</code>)</td><td>5.0</td><td>34.0</td><td>55.0 (48.0 Clear)</td><td>°C</td></tr>
+        <tr><td>Main Controller PCB Temp (<code>RT2</code>)</td><td>0.0</td><td>36.0</td><td>65.0 (FW Guard)</td><td>°C</td></tr>
+        <tr><td>VL53L8CX Proximity Interlock</td><td>140 (Arm)</td><td>—</td><td>&lt;120 (Trip)</td><td>mm</td></tr>
+        <tr><td>Host USB CDC Watchdog Timeout</td><td>—</td><td>100</td><td>500</td><td>ms</td></tr>
+        <tr><td>3.3 V &amp; 1.8 V Domain Tolerance</td><td>-2.5%</td><td>3.30 / 1.80</td><td>+2.5%</td><td>V</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. IEC 60825-1 Class 1 Eye-Safety Interlock &amp; Synchronization Timing</h2>
+  <div class="warn-box">
+    <strong>MULTI-LAYER CLASS 1 INTERLOCK:</strong> Even if RP2040 firmware hangs while PWM is HIGH, losing any single condition — ToF distance &lt;120 mm, invalid ToF read, thermistor open circuit, temp &gt;=55 °C, overcurrent &gt;265 mA, USB power fault, or &gt;500 ms host heartbeat timeout — immediately clears <code>LASER_SAFETY_OK</code> to 0 V, cutting <code>SN74LVC1G08 (U9)</code> gate output in &lt;8 ns. Boot initialization defaults <code>LASER_SAFETY_OK=0</code> prior to peripheral bring-up.
+  </div>
+
+  <div class="fig-box">
+    <img src="figures/laser_thermal_and_iec60825.png" style="max-height:60mm;"/>
+    <div class="fig-cap">Figure 3. IEC 60825-1 850 nm Class 1 Accessible Emission Envelope &amp; Closed-Loop NTC Thermal/Current Cutout</div>
+  </div>
+  <div class="fig-box">
+    <img src="figures/imu_trigger_timing_diagram.png" style="max-height:60mm;"/>
+    <div class="fig-cap">Figure 4. Dual-Core Real-Time Sync: 1 kHz Core-1 IMU SPI0, 30 Hz FSYNC Shutter Strobe, 15 Hz dToF Poll &amp; &lt;1.2 ms Safety Trip</div>
+  </div>
+
+  <div class="ftr-bar"><span>OpenFerret-L1 Reference Design — IEC 60825-1 Interlock Architecture</span><span>Page 2 of 7</span></div>
+</section>
+
+<!-- ==================== PAGE 3 ==================== -->
+<section class="sheet">
+  <div class="hdr-bar"><span class="brand">OPENFERRET-L1 TECHNICAL DATASHEET</span><span>RP2040 PINMAP, PROTOCOL &amp; FIRMWARE SDK</span></div>
+
+  <h2>4. RP2040 Microcontroller GPIO Assignment (<code>firmware/src/pinmap.h</code>)</h2>
+  <table>
+    <thead><tr><th>GPIO</th><th>PCB Signal</th><th>Peripheral / Target IC</th><th>Electrical &amp; Functional Role</th></tr></thead>
+    <tbody>
+      <tr><td><code>GPIO0, GPIO1</code></td><td><code>TOF_SDA_3V3, TOF_SCL_3V3</code></td><td><code>I2C0</code> → <code>TXS0104 (U5)</code> → <code>J7</code></td><td>400 kHz / 1 MHz I2C bus to 1.8 V <code>VL53L8CX</code> dToF array (<code>0x29</code>)</td></tr>
+      <tr><td><code>GPIO2 – GPIO5</code></td><td><code>IMU_SCK, MOSI, MISO, CS_N</code></td><td><code>SPI0</code> → <code>ICM-42688-P (U4)</code></td><td>8 MHz burst IMU read on Core 1 (±8 g accel, ±1000 dps gyro @ 1 kHz)</td></tr>
+      <tr><td><code>GPIO6, GPIO7</code></td><td><code>IMU_INT1, IMU_FSYNC</code></td><td>IMU Data Ready / Stereo Sync</td><td>30 Hz camera trigger strobe pulse (25 µs wide) synchronized to IMU epoch</td></tr>
+      <tr><td><code>GPIO8 – GPIO11</code></td><td><code>TOF_LPN, INT, TXS_OE, IR_LED</code></td><td>Optical Sub-Board Controls</td><td>1.8 V translator OE, ToF reset/interrupt &amp; 25 kHz 850 nm marker LED PWM</td></tr>
+      <tr><td><code>GPIO12, GPIO13</code></td><td><code>LASER_SAFETY_OK, LASER_PWM</code></td><td><code>U9 SN74LVC1G08</code> → <code>U10/Q1</code></td><td>Hardware AND gate: Pin 1 = 25 kHz PWM, Pin 2 = Interlock Arm Enable</td></tr>
+      <tr><td><code>GPIO14, GPIO15</code></td><td><code>LED_BAR_DIN, BTN_SCAN_N</code></td><td><code>5× WS2812B-2020</code> + Tactile SW</td><td>Real-time distance guidance LED bar (optimal 250–450 mm green) + scan toggle</td></tr>
+      <tr><td><code>GPIO16, GPIO17</code></td><td><code>HUB_RESET_N, PWR_FAULT_N</code></td><td><code>USB2514B (U1)</code> + <code>4× AP2161</code></td><td>Active-LOW hub reset sequencing &amp; USB load-switch overcurrent fault flag</td></tr>
+      <tr><td><code>GPIO26 – GPIO29</code></td><td><code>ADC0..3</code> (12-bit SAR)</td><td><code>RT1, R38, RT2, R3/R4</code></td><td>Laser NTC (55°C), Isense (1.0 Ω → 1 mV/mA), PCB NTC (65°C), VBUS (6.6 V FS)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Binary USB CDC Framing &amp; Host SDK Architecture</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Frame Wire Layout (Little-Endian, <code>protocol.h</code>)</h3>
+      <table>
+        <thead><tr><th>Offset</th><th>Field</th><th>Type</th><th>Value / Definition</th></tr></thead>
+        <tbody>
+          <tr><td><code>0..1</code></td><td><code>magic</code></td><td><code>u16</code></td><td><code>0x4F46</code> (<code>'O','F'</code> LE)</td></tr>
+          <tr><td><code>2</code></td><td><code>version</code></td><td><code>u8</code></td><td><code>0x01</code> (<code>OF_PROTO_VERSION</code>)</td></tr>
+          <tr><td><code>3</code></td><td><code>msg_type</code></td><td><code>u8</code></td><td><code>0x01..0x80</code> command / telem ID</td></tr>
+          <tr><td><code>4..5</code></td><td><code>seq</code></td><td><code>u16</code></td><td>Rolling packet sequence index</td></tr>
+          <tr><td><code>6..7</code></td><td><code>payload_len</code></td><td><code>u16</code></td><td><code>0 .. 256</code> bytes max</td></tr>
+          <tr><td><code>8..8+L-1</code></td><td><code>payload</code></td><td><code>u8[L]</code></td><td>Packed binary struct payload</td></tr>
+          <tr><td><code>8+L..9+L</code></td><td><code>crc16</code></td><td><code>u16</code></td><td>CRC-16/CCITT-FALSE (<code>0x1021/0xFFFF</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Message IDs &amp; Interlock FSM States</h3>
+      <table>
+        <thead><tr><th>ID / Symbol</th><th>Dir</th><th>Len</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>0x01 HEARTBEAT</code></td><td>H→D</td><td>8 B</td><td>Laser arm, PWM%, IR%, clear-latch, ts</td></tr>
+          <tr><td><code>0x10 IMU_SAMPLE</code></td><td>D→H</td><td>18 B</td><td><code>t_us</code>, accel[3], gyro[3], temp_cdeg</td></tr>
+          <tr><td><code>0x11 TOF_FRAME</code></td><td>D→H</td><td>200 B</td><td><code>t_us</code>, min_mm, valid_cnt, 64×(mm, status)</td></tr>
+          <tr><td><code>0x12 SAFETY_TELEM</code></td><td>D→H</td><td>18 B</td><td>FSM state, faults, NTCs, mA, VBUS, PWM%</td></tr>
+          <tr><td><code>0x13 / 0x80</code></td><td>D→H</td><td>2 B</td><td>Scan button event / frame sequence ACK</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:7.6pt;"><strong>FSM States:</strong> <code>0=SAFE_IDLE</code>, <code>1=ARMED</code>, <code>2=FAULT_LATCHED</code> (therm open, overcurrent &gt;265 mA, USB pwr fault). Verified by <strong>18/18 portable C11 unit tests</strong> (<code>-Wall -Wextra -Werror</code>).</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Host Capture SDK Triangulation &amp; Inverse-Variance Depth Fusion (<code>firmware/host_sdk/openferret_capture.py</code>)</h3>
+    <p style="margin-bottom:2px;">Stereo point triangulation uses baseline <code>B = 104.0 mm</code> and calibrated focal length <code>f = 700.0 px</code> (<code>Z = f·B/d</code>, <code>X = (u−cₓ)·Z/f</code>, <code>Y = (v−cᵧ)·Z/f</code>), fused cleanly with calibrated MS-A075V iToF depth via inverse-variance weighting <code>Z_fused = (Z_s/σ_s² + Z_t/σ_t²) / (1/σ_s² + 1/σ_t²)</code>, and exported directly to ASCII PLY point clouds. Zero external dependency <code>--self-test</code> validates framing, math, fusion, and PLY I/O.</p>
+  </div>
+
+  <div class="ftr-bar"><span>OpenFerret-L1 Reference Design — Protocol 0x4F46 &amp; C11 Firmware Verification</span><span>Page 3 of 7</span></div>
+</section>
+
+<!-- ==================== PAGE 4 ==================== -->
+<section class="sheet">
+  <div class="hdr-bar"><span class="brand">OPENFERRET-L1 TECHNICAL DATASHEET</span><span>ELECTRICAL SCHEMATICS (MAIN CONTROLLER &amp; OPTICAL SUB-BOARD)</span></div>
+
+  <h2>6. Electrical Schematics — Complete Net &amp; ERC Verified Topologies</h2>
+  <p>Both boards enforce strict 0-dangling-pin ERC, separated USB-C CC1/CC2 5.1 kΩ Rd terminations (no CC shorts), hardware isolation of the VL53L8CX 1.8 V domain (<code>A3/B7 = +1V8_SENS</code>, <code>C4 = +3V3_SENS</code>), and hardware laser gating.</p>
+
+  <div class="fig-box">
+    <img src="../hardware/kicad/main_board/renders/schematic_main.png" style="max-height:112mm;"/>
+    <div class="fig-cap">Figure 5. OpenFerret-L1 7-Zone Main Controller &amp; USB 2.0 MTT Hub Schematic (128×32 mm, 104 Nets, 0 ERC Errors)</div>
+  </div>
+
+  <div class="fig-box">
+    <img src="../hardware/kicad/optical_subboard/renders/schematic_opt.png" style="max-height:106mm;"/>
+    <div class="fig-cap">Figure 6. Front Optical Sub-Board Schematic — 8-Pin JST-SH Harness, 1.8 V/3.3 V VL53L8CX dToF &amp; 850 nm Marker LEDs (13 Nets)</div>
+  </div>
+
+  <div class="ftr-bar"><span>OpenFerret-L1 Reference Design — KiCad 7 Hierarchical Electrical Schematics</span><span>Page 4 of 7</span></div>
+</section>
+
+<!-- ==================== PAGE 5 ==================== -->
+<section class="sheet">
+  <div class="hdr-bar"><span class="brand">OPENFERRET-L1 TECHNICAL DATASHEET</span><span>PCB LAYOUTS, 4-LAYER STACKUP &amp; MANUFACTURING</span></div>
+
+  <h2>7. Printed Circuit Board Layouts, Stackup &amp; Independent Verification</h2>
+  <div class="grid-2" style="grid-template-columns: 1.45fr 1fr; align-items: start;">
+    <div>
+      <div class="fig-box">
+        <img src="../hardware/kicad/main_board/renders/pcb_main_top.png" style="max-height:46mm;"/>
+        <div class="fig-cap">Figure 7a. Main PCB Top Layer (F.Cu Signals, USB Hub, RP2040, IMU, Interlock)</div>
+      </div>
+      <div class="fig-box">
+        <img src="../hardware/kicad/main_board/renders/pcb_main_bottom.png" style="max-height:46mm;"/>
+        <div class="fig-cap">Figure 7b. Main PCB Bottom Layer (B.Cu Signals + 5× WS2812B-2020 Bar)</div>
+      </div>
+      <div class="fig-box">
+        <img src="../hardware/kicad/main_board/renders/pcb_main_stackup_layers.png" style="max-height:105mm;"/>
+        <div class="fig-cap">Figure 7c. 4-Layer JLC04161H-7628 Stackup: F.Cu / In1.Cu (Solid GND) / In2.Cu (Split Power) / B.Cu</div>
+      </div>
+    </div>
+    <div>
+      <div class="grid-2" style="gap:5px; margin-bottom:6px;">
+        <div class="fig-box">
+          <img src="../hardware/kicad/optical_subboard/renders/pcb_opt_top.png" style="max-height:92mm;"/>
+          <div class="fig-cap">Figure 8a. Opt PCB Top</div>
+        </div>
+        <div class="fig-box">
+          <img src="../hardware/kicad/optical_subboard/renders/pcb_opt_bottom.png" style="max-height:92mm;"/>
+          <div class="fig-cap">Figure 8b. Opt PCB Bottom</div>
+        </div>
+      </div>
+
+      <table>
+        <thead><tr><th>PCB Verification Metric</th><th>Main 4L Board</th><th>Optical 2L Sub</th></tr></thead>
+        <tbody>
+          <tr><td>Outline Dimensions</td><td><code>128.0 × 32.0 mm</code></td><td><code>14.0 × 32.0 mm</code></td></tr>
+          <tr><td>Stackup / Spec</td><td>4L <code>JLC04161H-7628</code></td><td>2L FR-4 1.6 mm ENIG</td></tr>
+          <tr><td>Total Routed Nets</td><td><code>104</code> (0 Failed)</td><td><code>13</code> (0 Failed)</td></tr>
+          <tr><td>Pads / Segs / Vias</td><td><code>511 / 7171 / 628</code></td><td><code>59 / 401 / 34</code></td></tr>
+          <tr><td>Min Track / Via / Clr</td><td><code>0.127 / 0.20 / 0.125 mm</code></td><td><code>0.127 / 0.20 / 0.125 mm</code></td></tr>
+          <tr><td>DRC &amp; BFS Unrouted</td><td><strong>0 DRC / 0 Open</strong></td><td><strong>0 DRC / 0 Open</strong></td></tr>
+          <tr><td>PCBA Parity &amp; Gerbers</td><td>RS-274X + BOM/CPL 100%</td><td>RS-274X + BOM/CPL 100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ftr-bar"><span>OpenFerret-L1 Reference Design — Production Gerbers, Excellon Drills &amp; JLCPCB PCBA Files</span><span>Page 5 of 7</span></div>
+</section>
+
+<!-- ==================== PAGE 6 ==================== -->
+<section class="sheet">
+  <div class="hdr-bar"><span class="brand">OPENFERRET-L1 TECHNICAL DATASHEET</span><span>MECHANICAL ENCLOSURE &amp; 3D PRINT SPECIFICATIONS</span></div>
+
+  <h2>8. Optical Bench Enclosure Architecture &amp; Geometric Metrology</h2>
+  <p>Five strictly 2-manifold binary STL files (0 boundary edges, 0 non-manifold edges via <code>verify_stls.py</code>) form a rigid two-tier optical bench separating each sensor into its own light-tight chamber while enforcing <strong>&gt;= 2.90 mm minimum structural clearance</strong> between adjacent bays and the rear Main PCB shelf (<code>Z = 22..28 mm</code>).</p>
+
+  <div class="grid-2" style="gap:7px;">
+    <div class="fig-box">
+      <img src="../mechanical/renders/enclosure_front_iso.png" style="max-height:70mm;"/>
+      <div class="fig-cap">Figure 9a. Front Isometric Assembly — 104 mm Stereo &amp; 7-Aperture Array</div>
+    </div>
+    <div class="fig-box">
+      <img src="../mechanical/renders/enclosure_rear_iso.png" style="max-height:70mm;"/>
+      <div class="fig-cap">Figure 9b. Rear Isometric — WS2812B Slot, Cooling Louvers &amp; 1/4"-20 Grip</div>
+    </div>
+    <div class="fig-box">
+      <img src="../mechanical/renders/enclosure_exploded.png" style="max-height:70mm;"/>
+      <div class="fig-cap">Figure 9c. 5-Part Exploded Serviceable Stack (Parts 01 through 05)</div>
+    </div>
+    <div class="fig-box">
+      <img src="../mechanical/renders/enclosure_cross_section.png" style="max-height:70mm;"/>
+      <div class="fig-cap">Figure 9d. Horizontal Mid-Plane Section (Y &lt;= 0 mm) Showing Sensor Bays</div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>STL Component File</th><th>Bounding Box (mm)</th><th>Triangles</th><th>Volume</th><th>Recommended Material &amp; Print Settings</th></tr></thead>
+    <tbody>
+      <tr><td><code>01_front_optical_bezel.stl</code></td><td><code>144.0 × 44.0 × 6.0</code></td><td class="num">1,176</td><td class="num">30.54 cm³</td><td>Matte Black PLA+ / ASA; 0.16 mm layer, 4 walls, flat front down</td></tr>
+      <tr><td><code>02_optical_bench_chassis.stl</code></td><td><code>144.0 × 52.3 × 24.0</code></td><td class="num">1,052</td><td class="num">64.73 cm³</td><td>CF-PETG; 0.20 mm layer, 40% gyroid infill, 1/4"-20 &amp; M2 inserts</td></tr>
+      <tr><td><code>03_rear_shell_cover.stl</code></td><td><code>144.0 × 44.0 × 8.0</code></td><td class="num">768</td><td class="num">22.90 cm³</td><td>PETG / CF-PETG; 0.20 mm layer, louvers &amp; translucent LED diffuser</td></tr>
+      <tr><td><code>04_ergonomic_battery_grip.stl</code></td><td><code>36.1 × 118.0 × 36.1</code></td><td class="num">1,056</td><td class="num">60.34 cm³</td><td>CF-PETG / TPU sleeve; vertical flutes, houses IP5328P + 21700 cell</td></tr>
+      <tr><td><code>05_smartphone_clamp_mount.stl</code></td><td><code>21.0 × 62.8 × 17.0</code></td><td class="num">60</td><td class="num">8.48 cm³</td><td>PETG / ABS; 5 walls, slides onto top cold-shoe rail (Y=+22..26.5)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ftr-bar"><span>OpenFerret-L1 Reference Design — 2-Manifold Enclosure Metrology (Global Min Wall Gap 2.90 mm)</span><span>Page 6 of 7</span></div>
+</section>
+
+<!-- ==================== PAGE 7 ==================== -->
+<section class="sheet">
+  <div class="hdr-bar"><span class="brand">OPENFERRET-L1 TECHNICAL DATASHEET</span><span>SOURCED BILL OF MATERIALS &amp; CALIBRATION WORKFLOW</span></div>
+
+  <h2>9. Sourced Two-Tier System Bill of Materials (<code>bom/system_bom_sourced.csv</code>)</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Component / MPN</th><th>Primary Source</th><th>Qty</th><th>Tier 1 Ext</th><th>Tier 2 Ext</th><th>Role &amp; Key Upgrade Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>SYS-01</code></td><td>Sipeed MaixSense <code>MS-A075V</code></td><td>AliExpress / Youyeetoo</td><td class="num">1</td><td class="num">$62.00</td><td class="num">$69.00</td><td>320×240 940 nm iToF + 1600×1200 RGB cam</td></tr>
+      <tr><td><code>SYS-02</code></td><td>Dual <code>OV9281</code> 1MP Mono USB Cam</td><td>AliExpress / Waveshare</td><td class="num">2</td><td class="num">$68.00</td><td class="num">$84.00</td><td>Global shutter 1280×800 stereo pair @ 104 mm</td></tr>
+      <tr><td><code>SYS-03</code></td><td>3.6 mm M12×0.5 Low-Dist Lens (No IR)</td><td>AliExpress Optics</td><td class="num">2</td><td class="num">$11.00</td><td class="num">$15.00</td><td>Matched focal pair passing 850 nm cleanly</td></tr>
+      <tr><td><code>SYS-04</code></td><td>850 nm Narrow BPF (Ø10.4 / Ø8 mm)</td><td>AliExpress Optics</td><td class="num">2</td><td class="num">$6.40</td><td class="num">$9.60</td><td>20–30 nm FWHM rejects 940 nm ToF &amp; visible</td></tr>
+      <tr><td><code>SYS-05</code></td><td>850 nm Collimator Laser Diode Head</td><td>AliExpress Laser</td><td class="num">1</td><td class="num">$11.20</td><td class="num">$11.20</td><td>Driven by Main PCB CC sink (raw TO-18 diode)</td></tr>
+      <tr><td><code>SYS-06</code></td><td>Ø8 mm 850 nm Matrix DOE Diffuser</td><td>eBay / Picotronic</td><td class="num">1</td><td class="num">$14.00</td><td class="num">$54.00</td><td>T1: Polymer DOE; T2: Fused-silica glass DOE</td></tr>
+      <tr><td><code>SYS-07</code></td><td>ST <code>VL53L8CXV0GC/1</code> 8×8 dToF</td><td>DigiKey</td><td class="num">1</td><td class="num">$8.77</td><td class="num">$8.77</td><td>1.8 V Class 1 proximity cutoff + distance bar</td></tr>
+      <tr><td><code>SYS-08</code></td><td>Main Controller 4L PCBA (128×32 mm)</td><td>JLCPCB + LCSC</td><td class="num">1</td><td class="num">$14.50</td><td class="num">$26.00</td><td>RP2040 + USB2514B + ICM-42688-P + interlock</td></tr>
+      <tr><td><code>SYS-09</code></td><td>Optical Sub-PCBA 2L (14×32 mm)</td><td>JLCPCB + LCSC</td><td class="num">1</td><td class="num">$2.10</td><td class="num">$4.20</td><td>VL53L8CX + 2× <code>XL-3216HIRC-850</code> + JST-SH</td></tr>
+      <tr><td><code>SYS-10</code></td><td>JST-SH / JST-GH Harness Set</td><td>LCSC / AliExpress</td><td class="num">1</td><td class="num">$3.50</td><td class="num">$3.50</td><td>Stereo 4P, MS-A075V 4P, Sub-PCB 8P, Laser 2P</td></tr>
+      <tr><td><code>SYS-11</code></td><td><code>IP5328P</code> 5 V Boost + 21700 5000 mAh</td><td>AliExpress Power</td><td class="num">1</td><td class="num">$9.80</td><td class="num">$14.50</td><td>Standalone grip power via Aux OR-ing <code>J8</code></td></tr>
+      <tr><td><code>SYS-12</code></td><td>1/4"-20 Brass Insert + M2/M3 Kit + NTC</td><td>AliExpress Hardware</td><td class="num">1</td><td class="num">$4.20</td><td class="num">$4.20</td><td>Tripod lug, tie-rod screws, thermal pads, NTCs</td></tr>
+      <tr><td><code>SYS-13</code></td><td>PETG-CF (~85 g) + PLA+ (~25 g) Spools</td><td>Local / AliExpress</td><td class="num">1</td><td class="num">$3.80</td><td class="num">$3.80</td><td>Prorated 3D-printed structural filament mass</td></tr>
+      <tr><td><code>SYS-14</code></td><td>ChArUco 7×5 Calibration Board</td><td>DIY / Anodized Al</td><td class="num">1</td><td class="num">$1.50</td><td class="num">$12.00</td><td>Stereo extrinsic + iToF baseline calibration</td></tr>
+      <tr><td><strong>TOTAL</strong></td><td><strong>Complete System (Head + Grip + Cal)</strong></td><td>Multi-Vendor</td><td>—</td><td class="num"><strong>$220.77</strong></td><td class="num"><strong>$319.77</strong></td><td><strong>Head-Only Tier 1 Build Cost: $209.47</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>10. Calibration, Verification Commands &amp; Compliance Summary</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Optical &amp; Stereo Extrinsic Calibration</h3>
+      <ol style="margin:2px 0; padding-left:16px; font-size:7.6pt;">
+        <li>Install 1/4"-20 brass insert, seat dual <code>OV9281</code> modules, bond 850 nm BPFs into front bezel pockets, and clamp DOE laser collimator with silicone pad + 10k NTC <code>RT1</code>.</li>
+        <li>Capture 25+ synchronized frames of the 7×5 ChArUco target via <code>FSYNC</code> at 200–450 mm to solve stereo intrinsics and extrinsics (<code>B = 104.0 mm</code>).</li>
+        <li>Verify VL53L8CX interlock response (&lt;120 mm triggers red LED bar &amp; immediate 0 mA laser cut) prior to outdoor/target scanning.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Pre-Release Automated Test Suite</h3>
+      <ul style="font-size:7.4pt;">
+        <li><code>python3 scripts/verify_eda.py</code> → <strong>0 ERC/DRC/connectivity errors</strong> (Main 104 nets / Opt 13 nets)</li>
+        <li><code>python3 scripts/verify_stls.py</code> → <strong>0 manifold errors</strong> across 5 STLs (min gap <code>2.90 mm</code>)</li>
+        <li><code>test_protocol_and_interlock.c</code> → <strong>18/18 C11 unit tests PASS</strong> (<code>-Wall -Wextra -Werror</code>)</li>
+        <li><code>openferret_capture.py --self-test</code> → <strong>CRC 0x29B1, Z=300 mm fusion &amp; PLY PASS</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="ftr-bar"><span>OpenFerret-L1 Reference Design — Complete Sourced BOM &amp; Verification Summary</span><span>Page 7 of 7</span></div>
+</section>
+
+</body>
+</html>
